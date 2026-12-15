@@ -1,126 +1,371 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101827">
-<meta name="description" content="Project Game — komunitas lokalisasi game ke Bahasa Indonesia. Temukan proyek terjemahan, patch, dan panduan instalasi.">
-<title>Project Terjemahan Game Bahasa Indonesia</title>
+<title>Project Game</title>
+
 <style>
-:root{--bg:#f5f7fb;--panel:#fff;--ink:#172033;--muted:#687386;--line:#e5e9f1;--accent:#635bff;--accent2:#18a999;--dark:#101827;--radius:18px}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-a{color:inherit;text-decoration:none}button,input,select{font:inherit}.wrap{width:min(1100px,calc(100% - 32px));margin:auto}
-header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.nav{height:68px;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{display:flex;align-items:center;gap:10px;font-weight:850;letter-spacing:-.5px;font-size:18px}.logo{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,#655cff,#20b8a7);display:grid;place-items:center;color:white;font-weight:900}
-nav{display:flex;gap:22px;color:var(--muted);font-size:14px}nav a:hover{color:var(--accent)}.navbtn{border:0;background:var(--ink);color:#fff;padding:10px 15px;border-radius:12px;font-weight:700}
-.hero{padding:66px 0 42px;background:radial-gradient(ellipse at 85% 5%,#e2e0ff 0,transparent 42%),linear-gradient(180deg,#fff,#f5f7fb)}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 11px;border:1px solid #dfe2ff;border-radius:99px;color:#5149d8;background:#f5f4ff;font-size:12px;font-weight:800;letter-spacing:.3px}
-h1{font-size:clamp(36px,7vw,64px);line-height:1.05;letter-spacing:-2.8px;max-width:720px;margin:20px 0 16px}
-.grad{background:linear-gradient(100deg,#625cff,#13a999);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{font-size:17px;color:var(--muted);max-width:620px;margin:0 0 25px}.actions{display:flex;gap:11px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 17px;border-radius:13px;font-weight:750;border:1px solid var(--line);background:white;color:var(--ink)}
-.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}.btn:hover,.navbtn:hover{transform:translateY(-1px);filter:brightness(.98)}
-.stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:34px}.stat strong{display:block;font-size:21px}.stat span{font-size:12px;color:var(--muted)}
-.section{padding:42px 0}.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:20px}.sectionhead h2{font-size:27px;letter-spacing:-.8px;margin:0}.sectionhead p{margin:5px 0 0;color:var(--muted)}
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.search{flex:1;min-width:190px;position:relative}.search input{width:100%;padding:13px 15px 13px 42px;border:1px solid var(--line);border-radius:13px;background:white;outline:none}.search:before{content:"⌕";position:absolute;left:15px;top:6px;font-size:25px;color:var(--muted)}
-select{padding:12px 38px 12px 13px;border:1px solid var(--line);border-radius:13px;background:white;color:var(--ink);max-width:100%}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.game{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:.2s}.game:hover{transform:translateY(-3px);box-shadow:0 12px 28px #1720330c}
-.cover{height:145px;display:flex;align-items:end;padding:15px;color:#fff;font-weight:850;font-size:20px;letter-spacing:-.5px;background:linear-gradient(135deg,#222c50,#6c65d9)}
-.cover.c2{background:linear-gradient(135deg,#164e63,#19a999)}.cover.c3{background:linear-gradient(135deg,#633c68,#d17b9b)}.cover.c4{background:linear-gradient(135deg,#303c54,#8b9bb7)}.cover.c5{background:linear-gradient(135deg,#59452c,#d49b48)}.cover.c6{background:linear-gradient(135deg,#243b31,#63a77c)}
-.gamebody{padding:16px}.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:9px}.tag{font-size:11px;font-weight:800;padding:4px 8px;border-radius:7px;background:#f0f1ff;color:#5149d8}.tag.status{background:#e8f8f2;color:#13815f}.tag.progress{background:#fff5e6;color:#9b6715}
-.game h3{font-size:17px;margin:0 0 5px}.game p{font-size:13px;color:var(--muted);margin:0 0 14px;min-height:40px}.gamefoot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:12px;font-size:12px;color:var(--muted)}.detail{border:0;background:none;color:var(--accent);font-weight:800;padding:0;cursor:pointer}
-.empty{grid-column:1/-1;padding:30px;text-align:center;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:15px}
-.callout{background:var(--dark);color:#fff;border-radius:24px;padding:28px;display:flex;align-items:center;justify-content:space-between;gap:20px}.callout p{color:#c1cad8;margin:7px 0 0}.callout h2{margin:0;font-size:25px}.callout .btn{white-space:nowrap}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.step{background:white;border:1px solid var(--line);padding:18px;border-radius:16px}.num{width:30px;height:30px;display:grid;place-items:center;background:#efeeff;color:var(--accent);font-weight:900;border-radius:10px}.step h3{font-size:15px;margin:13px 0 5px}.step p{font-size:13px;color:var(--muted);margin:0}
-footer{background:#fff;border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13px}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-.modal{position:fixed;inset:0;z-index:30;background:#10182799;display:none;align-items:center;justify-content:center;padding:18px}.modal.open{display:flex}.dialog{width:min(520px,100%);background:#fff;border-radius:20px;padding:22px;max-height:85vh;overflow:auto}.dialogtop{display:flex;justify-content:space-between;gap:12px;align-items:center}.dialog h2{margin:0;font-size:22px}.close{border:0;background:#f0f2f7;border-radius:10px;width:34px;height:34px;font-size:20px;cursor:pointer}.dialog p{color:var(--muted)}.notice{background:#fff8e9;border:1px solid #f4e1b8;padding:12px;border-radius:12px;font-size:13px;color:#785a22}
-@media(max-width:760px){nav{display:none}.grid{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:1fr}.hero{padding:48px 0 32px}.callout{align-items:flex-start;flex-direction:column}.sectionhead{align-items:flex-start;flex-direction:column}}
-@media(max-width:480px){.grid{grid-template-columns:1fr}.cover{height:125px}h1{letter-spacing:-1.8px}.stats{gap:18px}.navbtn{padding:9px 11px;font-size:12px}}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:#080808;
+  color:#fff;
+  font-family:Arial,sans-serif;
+}
+header{
+  padding:20px;
+  border-bottom:1px solid #252525;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.logo{font-size:22px;font-weight:bold}
+.wrap{max-width:1000px;margin:auto;padding:25px 18px}
+h1{font-size:32px;margin:10px 0}
+p{color:#aaa;line-height:1.6}
+button,.btn{
+  cursor:pointer;
+  border:0;
+  border-radius:9px;
+  padding:12px 17px;
+  font-weight:bold;
+  background:#222;
+  color:white;
+  text-decoration:none;
+  display:inline-block;
+}
+button:hover,.btn:hover{background:#333}
+.primary{background:#7655ed}
+.primary:hover{background:#6242d5}
+.back{margin-bottom:20px;background:#202020}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+  gap:14px;
+  margin-top:25px;
+}
+.card{
+  background:#151515;
+  border:1px solid #292929;
+  border-radius:13px;
+  overflow:hidden;
+  cursor:pointer;
+  transition:.2s;
+}
+.card:hover{transform:translateY(-4px);border-color:#7655ed}
+.cover{
+  height:115px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(135deg,#252044,#111);
+  font-size:35px;
+}
+.cardbody{padding:14px}
+.card h3{font-size:16px;margin:0 0 7px}
+.card p{font-size:12px;margin:0}
+.tag{
+  display:inline-block;
+  font-size:11px;
+  color:#b7a8ff;
+  background:#282044;
+  padding:5px 8px;
+  border-radius:6px;
+  margin-bottom:9px;
+}
+.detail{
+  background:#151515;
+  border:1px solid #292929;
+  border-radius:15px;
+  padding:22px;
+  margin-top:20px;
+}
+.detail h2{margin-top:5px}
+.download{
+  display:block;
+  text-align:center;
+  margin-top:22px;
+  padding:15px;
+  background:#7655ed;
+  border-radius:10px;
+  color:white;
+  text-decoration:none;
+  font-weight:bold;
+}
+.download:hover{background:#6242d5}
+.hidden{display:none}
+footer{
+  text-align:center;
+  color:#666;
+  padding:30px 15px;
+  border-top:1px solid #222;
+  margin-top:50px;
+}
+input{
+  width:100%;
+  background:#151515;
+  border:1px solid #333;
+  color:white;
+  padding:13px;
+  border-radius:9px;
+  outline:none;
+  margin-top:15px;
+}
 </style>
 </head>
+
 <body>
-<header><div class="wrap nav">
-  <a class="brand" href="#"><span class="logo">PG</span> Project Game</a>
-  <nav><a href="#katalog">Katalog</a><a href="#cara-kerja">Cara kerja</a><a href="#tentang">Tentang</a></nav>
-  <a class="navbtn" href="#dukungan">Dukung Proyek ↗</a>
-</div></header>
 
-<main>
-<section class="hero"><div class="wrap">
-  <span class="eyebrow">✦ KOMUNITAS LOKALISASI GAME</span>
-  <h1>Main game favoritmu,<br><span class="grad">pahami ceritanya.</span></h1>
-  <p class="lead">Project Game adalah proyek komunitas untuk membantu menghadirkan pengalaman bermain game dalam Bahasa Indonesia melalui terjemahan dan panduan yang mudah diikuti.</p>
-  <div class="actions"><a class="btn primary" href="#katalog">Jelajahi katalog →</a><a class="btn" href="#tentang">Tentang Project Game</a></div>
-  <div class="stats"><div class="stat"><strong id="countGames">6</strong><span>Entri katalog contoh</span></div><div class="stat"><strong>Multi-platform</strong><span>PC, Android, konsol & lainnya</span></div><div class="stat"><strong>Gratis</strong><span>Akses informasi proyek</span></div></div>
-</div></section>
+<header>
+  <div class="logo">🎮 Project Game</div>
+  <span style="color:#888;font-size:12px">Game Indonesia</span>
+</header>
 
-<section class="section" id="katalog"><div class="wrap">
-  <div class="sectionhead"><div><h2>Katalog proyek</h2><p>Temukan proyek dan pantau status pengerjaannya.</p></div></div>
-  <div class="toolbar">
-    <div class="search"><input id="search" type="search" placeholder="Cari judul game atau platform..." aria-label="Cari game"></div>
-    <select id="platform" aria-label="Filter platform"><option value="">Semua platform</option><option>PC</option><option>Android</option><option>PS1</option><option>PS2</option><option>PSP</option><option>Lainnya</option></select>
-    <select id="status" aria-label="Filter status"><option value="">Semua status</option><option value="Selesai">Selesai</option><option value="Dalam pengerjaan">Dalam pengerjaan</option><option value="Perencanaan">Perencanaan</option></select>
-  </div>
-  <div class="grid" id="gameGrid"></div>
-  <p style="font-size:12px;color:var(--muted);margin-top:14px">Catatan: entri di bawah adalah contoh tampilan, bukan klaim bahwa patch sudah tersedia. Ganti dengan proyek yang benar-benar dikerjakan dan memiliki izin distribusi.</p>
-</div></section>
+<main class="wrap">
 
-<section class="section" id="cara-kerja"><div class="wrap">
-  <div class="sectionhead"><div><h2>Mulai dari sini</h2><p>Alur sederhana untuk menggunakan patch terjemahan.</p></div></div>
-  <div class="steps">
-    <div class="step"><span class="num">1</span><h3>Pilih proyek</h3><p>Buka halaman game dan periksa platform, versi game, serta status patch.</p></div>
-    <div class="step"><span class="num">2</span><h3>Baca panduan</h3><p>Ikuti petunjuk pemasangan yang disediakan penerjemah untuk versi yang sesuai.</p></div>
-    <div class="step"><span class="num">3</span><h3>Beri masukan</h3><p>Laporkan typo atau masalah melalui kanal kontak proyek.</p></div>
-  </div>
-</div></section>
+  <!-- HALAMAN KATEGORI -->
+  <section id="home">
+    <h1>Temukan Game Favoritmu</h1>
+    <p>Pilih platform untuk melihat koleksi game.</p>
+    <div class="grid" id="categoryGrid"></div>
+  </section>
 
-<section class="section" id="tentang"><div class="wrap">
-  <div class="callout"><div><h2>Bahasa bukan penghalang untuk menikmati game.</h2><p>Project Game dibangun sebagai ruang berbagi karya lokalisasi, panduan, dan informasi proyek.</p></div><a class="btn" href="mailto:projectgame@example.com?subject=Kontak%20Project%20Game">Hubungi kami ↗</a></div>
-</div></section>
+  <!-- HALAMAN DAFTAR GAME -->
+  <section id="gamePage" class="hidden">
+    <button class="back" onclick="goHome()">← Kembali</button>
+    <h1 id="categoryTitle"></h1>
+    <p>Pilih game untuk melihat detail dan unduhan.</p>
+    <input id="search" placeholder="Cari game..." oninput="renderGames()">
+    <div class="grid" id="gameGrid"></div>
+  </section>
 
-<section class="section" id="dukungan"><div class="wrap">
-  <div class="sectionhead"><div><h2>Dukung penerjemah</h2><p>Semua akses patch yang dipublikasikan tetap gratis. Donasi sepenuhnya sukarela.</p></div></div>
-  <div class="step"><h3>❤️ Bantu Project Game terus berkembang</h3><p style="margin-bottom:14px">Dukungan dapat membantu biaya operasional, alat, dan waktu pengerjaan. Tambahkan tautan Saweria atau Trakteer milikmu setelah akun dibuat.</p><a class="btn primary" href="mailto:projectgame@example.com?subject=Dukungan%20Project%20Game">Atur tautan donasi</a></div>
-</div></section>
+  <!-- HALAMAN DETAIL GAME -->
+  <section id="detailPage" class="hidden">
+    <button class="back" onclick="goGames()">← Kembali</button>
+    <div class="detail">
+      <span class="tag" id="detailPlatform"></span>
+      <h1 id="detailTitle"></h1>
+      <p id="detailDesc"></p>
+      <p id="detailVersion"></p>
+      <a id="downloadButton" class="download hidden"
+         target="_blank" rel="noopener">
+        ⬇ Download Game
+      </a>
+      <p id="noDownload" class="hidden">
+        Tautan unduhan belum tersedia.
+      </p>
+    </div>
+  </section>
+
 </main>
 
-<footer><div class="wrap foot"><span>© <span id="year"></span> Project Game. Dibuat untuk komunitas.</span><span>Fan localization · Hormati hak cipta pemilik game.</span></div></footer>
-
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="dialog">
-  <div class="dialogtop"><h2 id="modalTitle">Detail proyek</h2><button class="close" id="closeModal" aria-label="Tutup">×</button></div>
-  <div id="modalContent"></div>
-</div></div>
+<footer>
+  © 2026 Project Game · Game dan karya terjemahan masing-masing pemiliknya.
+</footer>
 
 <script>
-/* EDIT DATA DI BAGIAN INI: ganti contoh dengan proyek yang benar-benar kamu kerjakan. */
-const games = [
- {title:"Proyek Game PC",platform:"PC",status:"Perencanaan",desc:"Contoh entri untuk proyek lokalisasi game PC.",version:"Belum ditentukan",color:""},
- {title:"Proyek Game Android",platform:"Android",status:"Perencanaan",desc:"Contoh entri untuk proyek lokalisasi game Android.",version:"Belum ditentukan",color:"c2"},
- {title:"Proyek Game Klasik",platform:"PS1",status:"Perencanaan",desc:"Contoh entri untuk proyek game klasik PlayStation.",version:"Belum ditentukan",color:"c3"},
- {title:"Proyek Game Konsol",platform:"PS2",status:"Perencanaan",desc:"Contoh entri untuk proyek lokalisasi PS2.",version:"Belum ditentukan",color:"c4"},
- {title:"Proyek Game Portable",platform:"PSP",status:"Perencanaan",desc:"Contoh entri untuk proyek lokalisasi PSP.",version:"Belum ditentukan",color:"c5"},
- {title:"Proyek Lintas Platform",platform:"Lainnya",status:"Perencanaan",desc:"Contoh entri untuk proyek di platform lainnya.",version:"Belum ditentukan",color:"c6"}
+
+// ===============================
+// DATA KATEGORI
+// ===============================
+
+const categories = [
+  {name:"PC",icon:"💻"},
+  {name:"Android",icon:"📱"},
+  {name:"PlayStation 1",icon:"🎮"},
+  {name:"PlayStation 2",icon:"🕹️"},
+  {name:"PSP",icon:"🎯"},
+  {name:"Lainnya",icon:"🎲"}
 ];
-const grid=document.getElementById('gameGrid');
-function render(){
- const q=document.getElementById('search').value.toLowerCase().trim();
- const p=document.getElementById('platform').value, s=document.getElementById('status').value;
- const list=games.filter(g=>(g.title+" "+g.platform+" "+g.desc).toLowerCase().includes(q)&&(!p||g.platform===p)&&(!s||g.status===s));
- grid.innerHTML=list.length?list.map((g,i)=>`<article class="game"><div class="cover ${g.color}">${g.platform}</div><div class="gamebody"><div class="tags"><span class="tag">${g.platform}</span><span class="tag ${g.status==='Selesai'?'status':g.status==='Dalam pengerjaan'?'progress':''}">${g.status}</span></div><h3>${escapeHTML(g.title)}</h3><p>${escapeHTML(g.desc)}</p><div class="gamefoot"><span>Versi: ${escapeHTML(g.version)}</span><button class="detail" data-index="${games.indexOf(g)}">Detail →</button></div></div></article>`).join(''):'<div class="empty">Tidak ada proyek yang cocok. Coba kata kunci atau filter lain.</div>';
- document.querySelectorAll('.detail').forEach(b=>b.addEventListener('click',()=>showDetail(games[+b.dataset.index])));
+
+// ===============================
+// DATA GAME
+// Tambahkan game di bagian ini
+// ===============================
+
+const games = [
+
+  {
+    title:"Stardew Valley",
+    platform:"PC",
+    desc:"Game simulasi pertanian, kehidupan desa, dan petualangan.",
+    version:"PC",
+    icon:"🌾",
+    downloadUrl:"https://store.steampowered.com/app/413150/Stardew_Valley/"
+  },
+
+  {
+    title:"Undertale",
+    platform:"PC",
+    desc:"Game RPG petualangan dengan cerita unik.",
+    version:"PC",
+    icon:"❤️",
+    downloadUrl:"https://store.steampowered.com/app/391540/Undertale/"
+  },
+
+  {
+    title:"Hollow Knight",
+    platform:"PC",
+    desc:"Petualangan aksi di dunia bawah tanah.",
+    version:"PC",
+    icon:"⚔️",
+    downloadUrl:"https://store.steampowered.com/app/367520/Hollow_Knight/"
+  },
+
+  {
+    title:"Terraria",
+    platform:"PC",
+    desc:"Game petualangan, crafting, dan eksplorasi.",
+    version:"PC",
+    icon:"⛏️",
+    downloadUrl:"https://store.steampowered.com/app/105600/Terraria/"
+  },
+
+  {
+    title:"Minecraft",
+    platform:"Android",
+    desc:"Game membangun dan menjelajahi dunia kotak.",
+    version:"Android",
+    icon:"🧱",
+    downloadUrl:"https://play.google.com/store/apps/details?id=com.mojang.minecraftpe"
+  },
+
+  {
+    title:"Contoh Game PS1",
+    platform:"PlayStation 1",
+    desc:"Contoh deskripsi game PS1.",
+    version:"PS1",
+    icon:"🎮",
+    downloadUrl:""
+  },
+
+  {
+    title:"Contoh Game PS2",
+    platform:"PlayStation 2",
+    desc:"Contoh deskripsi game PS2.",
+    version:"PS2",
+    icon:"🕹️",
+    downloadUrl:""
+  },
+
+  {
+    title:"Contoh Game PSP",
+    platform:"PSP",
+    desc:"Contoh deskripsi game PSP.",
+    version:"PSP",
+    icon:"🎯",
+    downloadUrl:""
+  }
+
+];
+
+// ===============================
+// SISTEM WEBSITE
+// ===============================
+
+let currentPlatform = "";
+let currentGame = null;
+
+const home = document.getElementById("home");
+const gamePage = document.getElementById("gamePage");
+const detailPage = document.getElementById("detailPage");
+
+function showPage(page){
+  home.classList.add("hidden");
+  gamePage.classList.add("hidden");
+  detailPage.classList.add("hidden");
+  page.classList.remove("hidden");
 }
-function escapeHTML(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function showDetail(g){
- document.getElementById('modalTitle').textContent=g.title;
- document.getElementById('modalContent').innerHTML=`<div class="tags"><span class="tag">${escapeHTML(g.platform)}</span><span class="tag progress">${escapeHTML(g.status)}</span></div><p>${escapeHTML(g.desc)}</p><p><b>Versi:</b> ${escapeHTML(g.version)}</p><div class="notice">Patch atau tautan unduhan belum ditambahkan. Publikasikan hanya file patch yang boleh kamu distribusikan; jangan sertakan file game asli tanpa izin.</div>`;
- document.getElementById('modal').classList.add('open');
+
+function renderCategories(){
+  document.getElementById("categoryGrid").innerHTML =
+    categories.map(category => `
+      <div class="card"
+        onclick="openCategory('${category.name}')">
+        <div class="cover">${category.icon}</div>
+        <div class="cardbody">
+          <h3>${category.name}</h3>
+          <p>Lihat koleksi game →</p>
+        </div>
+      </div>
+    `).join("");
 }
-document.getElementById('search').addEventListener('input',render);
-document.getElementById('platform').addEventListener('change',render);
-document.getElementById('status').addEventListener('change',render);
-document.getElementById('closeModal').addEventListener('click',()=>document.getElementById('modal').classList.remove('open'));
-document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')e.currentTarget.classList.remove('open')});
-document.getElementById('year').textContent=new Date().getFullYear();
-render();
+
+function openCategory(platform){
+  currentPlatform = platform;
+  document.getElementById("categoryTitle").textContent = platform;
+  document.getElementById("search").value = "";
+  renderGames();
+  showPage(gamePage);
+}
+
+function renderGames(){
+  const keyword = document.getElementById("search")
+    .value.toLowerCase();
+
+  const filtered = games.filter(game =>
+    game.platform === currentPlatform &&
+    game.title.toLowerCase().includes(keyword)
+  );
+
+  document.getElementById("gameGrid").innerHTML =
+    filtered.length ? filtered.map(game => `
+      <div class="card"
+        onclick="openDetail('${game.title.replace(/'/g,"\\'")}')">
+        <div class="cover">${game.icon}</div>
+        <div class="cardbody">
+          <span class="tag">${game.platform}</span>
+          <h3>${game.title}</h3>
+          <p>Lihat detail →</p>
+        </div>
+      </div>
+    `).join("") :
+    `<p>Game tidak ditemukan.</p>`;
+}
+
+function openDetail(title){
+  currentGame = games.find(game => game.title === title);
+  if(!currentGame) return;
+
+  document.getElementById("detailTitle").textContent =
+    currentGame.title;
+
+  document.getElementById("detailPlatform").textContent =
+    currentGame.platform;
+
+  document.getElementById("detailDesc").textContent =
+    currentGame.desc;
+
+  document.getElementById("detailVersion").textContent =
+    "Versi: " + currentGame.version;
+
+  const button = document.getElementById("downloadButton");
+  const noDownload = document.getElementById("noDownload");
+
+  if(currentGame.downloadUrl){
+    button.href = currentGame.downloadUrl;
+    button.classList.remove("hidden");
+    noDownload.classList.add("hidden");
+  }else{
+    button.classList.add("hidden");
+    noDownload.classList.remove("hidden");
+  }
+
+  showPage(detailPage);
+}
+
+function goHome(){
+  showPage(home);
+}
+
+function goGames(){
+  showPage(gamePage);
+}
+
+renderCategories();
+
 </script>
-</body></html>
+</body>
+</html>
